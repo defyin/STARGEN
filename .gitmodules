@@ -1,0 +1,3 @@
+[submodule "DocsGPT"]
+	path = DocsGPT
+	url = https://github.com/defyin/appx.git
