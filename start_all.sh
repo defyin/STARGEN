@@ -45,12 +45,20 @@ if [[ ! -x "$CELERY_BIN" ]]; then
 fi
 
 # 导出 .env 中的配置供 Python/Celery 使用
-ENV_FILE="$APP_DIR/.env"
-if [[ -f "$ENV_FILE" ]]; then
-  info "加载环境变量: $ENV_FILE"
+ROOT_ENV_FILE="$SCRIPT_DIR/.env"
+LEGACY_APP_ENV_FILE="$APP_DIR/.env"
+
+if [[ -f "$ROOT_ENV_FILE" ]]; then
+  info "加载环境变量: $ROOT_ENV_FILE"
   set -a
   # shellcheck source=/dev/null
-  source "$ENV_FILE"
+  source "$ROOT_ENV_FILE"
+  set +a
+elif [[ -f "$LEGACY_APP_ENV_FILE" ]]; then
+  warn "检测到旧版 DocsGPT/.env，将优先使用该文件；建议迁移到仓库根目录的 .env"
+  set -a
+  # shellcheck source=/dev/null
+  source "$LEGACY_APP_ENV_FILE"
   set +a
 else
   warn "未找到 .env 文件，使用默认环境变量"
