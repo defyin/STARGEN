@@ -557,9 +557,9 @@ config:
 
       Guidelines:
       - Return {max_queries} unique queries,You only have a limited {max_queries} chance, so design your queries carefully.
-      - Each query should be a keyword or a combination of keywords, targeting key aspects and references related to the brief. Keep the query short to obtain as many accurate results as possible.
+      - Each query should be a keyword or a combination of up to three keywords, targeting key aspects and references relevant to the brief. Keep queries short to maximize the number of accurate results.
       - Analyze the keywords in the research brief, which are similar to keywords in academic literature.
-      - For example, if the brief calls for research on "theory of brushless motors and how to increase speed," the keywords you might output are: "brushless motor," "brushless motor design," "brushless motor load," and "motor magnetic flux."
+      - For example, if the brief calls for research on "Brushless Motor Theory and How to Increase Speed," possible output keywords might include: "Brushless Motor," "Brushless Motor Design," "Brushless Motor Load," and "Motor Magnetic Flux," up to a combination of three keywords.
       - If the timeframe is important, use the optional "Year" field in a format such as "2020-" or "2018-2024."
       - Avoid redundant queries; ensure each query focuses on a meaningful and distinct aspect. - Include only filters with specific constraints (do not restrict by default).
 
